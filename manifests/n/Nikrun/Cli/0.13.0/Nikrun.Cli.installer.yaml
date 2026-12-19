@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.9.0.schema.json
+
+PackageIdentifier: Nikrun.Cli
+PackageVersion: 0.13.0
+InstallerType: zip
+NestedInstallerType: exe
+NestedInstallerFiles:
+  - RelativeFilePath: nik.exe
+Scope: user
+InstallModes:
+  - interactive
+  - silent
+  - silentWithProgress
+InstallerSwitches:
+  Silent: self install --quiet
+  SilentWithProgress: self install
+  Interactive: self install
+  InstallLocation: --nikrun-home "<INSTALLPATH>"
+UpgradeBehavior: install
+Commands:
+  - nik
+ReleaseDate: 2026-12-19
+AppsAndFeaturesEntries:
+  - DisplayName: Nikrun CLI
+    Publisher: Nikrun
+    DisplayVersion: 0.13.0
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/nikrun/cli/releases/download/v0.13.0-build.56-channel.stable/nikrun-cli-v0.13.0-build.56-channel.stable-x86_64-win64.zip
+    InstallerSha256: FBA1B407E2440ABDF96AF9C0030C5810FBD7A4455A359EB7F2121A1CC65F0ECB
+  - Architecture: arm64
+    InstallerUrl: https://github.com/nikrun/cli/releases/download/v0.13.0-build.56-channel.stable/nikrun-cli-v0.13.0-build.56-channel.stable-aarch64-win64.zip
+    InstallerSha256: 2CC3BFFB1C5A337945A8BBDBF400EE65413A80495E3236FFFD659C5BE58CE8BB
+ManifestType: installer
+ManifestVersion: 1.9.0
